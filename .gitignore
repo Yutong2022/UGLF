@@ -1,0 +1,21 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Training outputs and local experiment logs
+checkpoints/
+outputs/
+runs/
+logs/
+wandb/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

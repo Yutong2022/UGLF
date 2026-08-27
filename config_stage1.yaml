@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════════
+# Stage 1: Train TUA + DA (GDA zeroed and frozen)
+# ═══════════════════════════════════════════════════════════════
+state: train_stage1
+
+# Training
+epoch: 600
+batch_size: 4
+lr: 0.0001
+grad_clip: 1.0
+save_interval: 200
+
+# Diffusion
+T: 1000
+beta_1: 0.0001
+beta_T: 0.02
+
+# U-Net architecture
+channel: 64
+channel_mult: [1, 2, 3, 4]
+num_res_blocks: 4
+attn: [2]
+dropout: 0.15
+
+# Backbone pre-trained weights (head/down/mid/up/tail)
+lfdiff_weight: ./Pretrained/ckpt_backbone.pt
+
+# DA pre-trained weights (optional, for warm-start initialization)
+# Set to null or remove to train DA from scratch
+da_ckpt_ssr: null
+da_ckpt_asr: null
+da_ckpt_rr: null
+
+# Save
+save_dir: ./Checkpoints/stage1_TUA_DA
+
+# Dataset paths
+data_name: ALL
+path_for_train_rr: /path/to/LFRR_training/
+path_for_train_sr: /path/to/SR_5x5_RGB_2x4x/
+path_for_train_ar: /path/to/SAVASR/
+
+# Misc
+num_workers: 0

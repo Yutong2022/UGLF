@@ -1,0 +1,72 @@
+# ═══════════════════════════════════════════════════════════════
+# Stage 2: Jointly train DA + TUA + GDA with DPO
+# ═══════════════════════════════════════════════════════════════
+state: train_stage2
+
+# Training
+epoch: 400
+batch_size: 4
+lr: 0.00005
+grad_clip: 1.0
+save_interval: 200
+
+# Diffusion
+T: 1000
+beta_1: 0.0001
+beta_T: 0.02
+
+# U-Net architecture
+channel: 64
+channel_mult: [1, 2, 3, 4]
+num_res_blocks: 4
+attn: [2]
+dropout: 0.15
+
+# Backbone pre-trained weights
+lfdiff_weight: ./Pretrained/ckpt_backbone.pt
+
+# Stage 1 checkpoint (trained TUA + DA, GDA is zero)
+stage1_ckpt: ./Checkpoints/stage1_TUA_DA/ckpt_600.pt
+
+# Save
+save_dir: ./Checkpoints/stage2_joint
+
+# Dataset paths
+data_name: ALL
+path_for_train_rr: /path/to/LFRR_training/
+path_for_train_sr: /path/to/SR_5x5_RGB_2x4x/
+path_for_train_ar: /path/to/SAVASR/
+
+# Misc
+num_workers: 0
+
+# ─── DPO (Disparity-based Preference Optimization) ───────────
+use_dpo: true
+
+# Disparity scorer (frozen estimator for geometry preference)
+dpo_disp_weight: /path/to/disparity_estimator.pt
+dpo_disp_repo: /path/to/LFEadapter_v2/
+dpo_disp_num_source: 4
+dpo_disp_angular_out: 5
+
+# Reference model (for DPO baseline, defaults to stage1_ckpt if not set)
+dpo_reference_weight: null
+
+# DPO hyperparameters
+dpo_beta: 5.0
+dpo_lambda: 0.1
+dpo_lambda_sft: 0.2
+
+# Online sampling
+dpo_warmup_steps: 1000
+dpo_sample_every: 200
+dpo_sample_batch_size: 1
+dpo_num_candidates: 2
+dpo_sample_method: ddim
+dpo_sample_steps: 20
+
+# Preference buffer
+dpo_buffer_size: 256
+dpo_batch_size: 1
+dpo_min_buffer: 1
+dpo_min_score_gap: 0.0
